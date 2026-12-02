@@ -1,54 +1,122 @@
 <!doctype html>
 <html lang="vi">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phù hiệu NTT</title>
-<link rel="stylesheet" href="./style.css">
-<main>
-<header><span class="brand">NTT</span><div><h1>Tạo phù hiệu học sinh</h1><p>Nhập tên và lớp. Tải một file Photoshop cho cả danh sách.</p></div></header>
-<button id="edit" type="button">Nhập danh sách tên và lớp</button>
-<button id="open-document" type="button" class="secondary">Mở PSD</button>
-<details id="layout-settings">
-  <summary>Cài đặt</summary>
-  <div class="layout-fields">
-    <label for="page-width">Chiều rộng PSD (px)
-      <input id="page-width" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
-    </label>
-    <label for="page-columns">Số phù hiệu mỗi hàng
-      <input id="page-columns" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
-    </label>
-  </div>
-  <small id="layout-hint">Đổi chiều rộng để tính số phù hiệu vừa hàng. Đổi số phù hiệu để tính chiều rộng vừa đủ.</small>
-  <p id="layout-error" role="alert"></p>
-</details>
-<input id="document-file" type="file" accept=".psd,.psb" hidden>
-<dialog id="input-dialog" aria-labelledby="input-title">
-<div class="dialog-heading"><h2 id="input-title">Danh sách tên và lớp</h2><button id="close-dialog" type="button" class="secondary" aria-label="Đóng">Đóng</button></div>
-<form id="form">
-<label for="students">Danh sách tên và lớp</label>
-<p id="hint">Dán hoặc nhập hai cột Tên và Lớp. Mỗi học sinh một dòng. Chế độ tự động nhận tab, dấu chấm phẩy (;) và dấu phẩy (,).</p>
-<label for="delimiter">Dấu phân cách</label>
-<select id="delimiter">
-  <option value="">Tự động</option>
-  <option value="&#9;">Tab</option>
-  <option value=";">Dấu chấm phẩy (;)</option>
-  <option value=",">Dấu phẩy (,)</option>
-</select>
-<textarea id="students" rows="10" wrap="off" autofocus required aria-describedby="hint row-hint input-error" placeholder="Nguyễn Văn An&#9;6A1&#10;Trần Thị Bình;7A2&#10;Lê Văn C,8A3" spellcheck="false"></textarea>
-<p id="row-hint" role="status"></p>
-<p id="input-error" role="alert"></p>
-<div class="actions"><button id="generate" type="submit">Tạo file PSD</button></div>
-</form>
-</dialog>
-<div class="actions"><button id="cancel" type="button" class="secondary" hidden>Hủy</button><span id="count"></span></div>
-<p id="status" role="status" aria-live="polite">Danh sách được xử lý trên máy bạn.</p>
-<button id="import-list" class="secondary" type="button" hidden>Nạp danh sách từ PSD</button>
-<progress id="progress" hidden></progress>
-<a id="download" class="download" hidden>Tải file phù hiệu NTT</a>
-<section id="preview" hidden><h2 id="preview-title">Mẫu PSD NTT</h2><div class="viewer-tools"><button id="fit" type="button" class="secondary">Vừa chiều rộng</button><button id="fit-content" type="button" class="secondary" hidden>Vừa ngang phù hiệu</button><button id="zoom-out" type="button" class="secondary" aria-label="Thu nhỏ">−</button><button id="zoom-in" type="button" class="secondary" aria-label="Phóng to">+</button><button id="actual-size" type="button" class="secondary">100%</button><span id="document-size"></span></div><div id="image" tabindex="0" aria-label="Khung xem PSD, kéo để di chuyển và cuộn chuột để phóng to thu nhỏ"></div></section>
-<p class="viewer-hint">Nền caro đánh dấu phần trong suốt trong PSD. Nền xám trơn nằm ngoài khổ ảnh.</p>
-<p class="viewer-hint">Kéo chuột trái hoặc chuột giữa để di chuyển · Cuộn để zoom tại con trỏ · Space + kéo như công cụ bàn tay</p>
-<footer>819 × 313 px · 300 DPI · Chữ chỉnh sửa được trong Photoshop</footer>
-</main>
-<script type="module" src="./app.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas Desk · Field Console</title>
+  <link rel="stylesheet" href="./style.css?v=4fafe40d6d47">
+</head>
+<body class="fc">
+  <a class="fc-skip" href="#main">Đến nội dung chính</a>
+  <header class="fc-header">
+    <div class="fc-header-inner fc-shell">
+      <span class="fc-brand">
+        <span class="fc-brand-mark" aria-hidden="true">NTT</span>
+        <span>Canvas Desk</span>
+      </span>
+      <span class="fc-status-live desk-local"><span aria-hidden="true">●</span> Xử lý trên máy</span>
+    </div>
+  </header>
+
+  <main id="main" class="fc-shell">
+    <div class="desk-lead">
+      <h1>Tạo phù hiệu học sinh</h1>
+      <div class="desk-actions" role="group" aria-label="Thao tác tài liệu">
+        <button id="open-document" type="button" class="fc-button">Mở PSD</button>
+        <button id="edit" type="button" class="fc-button fc-button-primary">Nhập danh sách</button>
+        <input id="document-file" type="file" accept=".psd,.psb" hidden>
+      </div>
+    </div>
+
+    <div class="desk-grid">
+      <section id="preview" class="fc-panel document-panel" aria-labelledby="preview-title" hidden>
+        <header class="document-heading">
+          <h2 id="preview-title">Mẫu PSD NTT</h2>
+          <output id="document-size" aria-label="Kích thước và mức zoom"></output>
+        </header>
+        <div class="viewer-tools" role="group" aria-label="Điều khiển khung xem">
+          <button id="fit" type="button" class="fc-button">Vừa chiều rộng</button>
+          <button id="fit-content" type="button" class="fc-button" hidden>Vừa ngang phù hiệu</button>
+          <div class="viewer-zoom">
+            <button id="zoom-out" type="button" class="fc-button" aria-label="Thu nhỏ">−</button>
+            <button id="zoom-in" type="button" class="fc-button" aria-label="Phóng to">+</button>
+            <button id="actual-size" type="button" class="fc-button" aria-label="Zoom 100%">100%</button>
+          </div>
+        </div>
+        <div id="image" tabindex="0" aria-label="Khung xem PSD. Kéo để di chuyển và cuộn chuột để phóng to hoặc thu nhỏ."></div>
+        <div class="document-caption">
+          <span><i class="legend-checker" aria-hidden="true"></i> Trong suốt</span>
+          <span><i class="legend-workspace" aria-hidden="true"></i> Ngoài khổ PSD</span>
+          <span class="viewer-shortcuts">Kéo để di chuyển · Cuộn để zoom</span>
+        </div>
+      </section>
+
+      <aside class="desk-rail" aria-label="Cài đặt và xuất file">
+        <details id="layout-settings" class="fc-panel settings-panel" open>
+          <summary>Cài đặt khổ PSD</summary>
+          <div class="fc-stack settings-fields">
+            <div class="fc-field">
+              <label for="page-width">Chiều rộng PSD (px)</label>
+              <input id="page-width" class="fc-input" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
+            </div>
+            <div class="fc-field">
+              <label for="page-columns">Số phù hiệu mỗi hàng</label>
+              <input id="page-columns" class="fc-input" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
+            </div>
+            <small id="layout-hint" class="fc-small">Đổi chiều rộng hoặc số phù hiệu mỗi hàng. Ô còn lại tự cập nhật.</small>
+            <p id="layout-error" class="desk-error" role="alert"></p>
+          </div>
+        </details>
+
+        <section class="fc-panel export-panel" aria-labelledby="export-title">
+          <h2 id="export-title">Xuất PSD</h2>
+          <span id="count" class="export-count"></span>
+          <p id="status" role="status" aria-live="polite">Chưa có danh sách để xuất.</p>
+          <progress id="progress" aria-label="Tiến độ tạo PSD" hidden></progress>
+          <div class="export-actions">
+            <button id="cancel" type="button" class="fc-button" hidden>Hủy</button>
+            <button id="import-list" type="button" class="fc-button" hidden>Nạp danh sách từ PSD</button>
+            <a id="download" class="fc-button fc-button-primary" hidden>Tải file PSD</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="desk-footer">
+      <span>Kích thước phù hiệu <strong>819 × 313 px</strong></span>
+      <span><strong>300 DPI</strong></span>
+      <span>Lớp chữ chỉnh sửa được</span>
+    </footer>
+  </main>
+
+  <dialog id="input-dialog" class="fc-dialog list-dialog" aria-labelledby="input-title">
+    <header class="fc-dialog-header">
+      <h2 id="input-title">Danh sách tên và lớp</h2>
+      <button id="close-dialog" type="button" class="fc-button fc-button-quiet">Đóng</button>
+    </header>
+    <form id="form" class="fc-dialog-body">
+      <div class="list-options">
+        <p id="hint">Nhập hoặc dán hai cột tên và lớp. Mỗi học sinh một dòng.</p>
+        <div class="fc-field">
+          <label for="delimiter">Dấu phân cách</label>
+          <select id="delimiter" class="fc-select">
+            <option value="">Tự động</option>
+            <option value="&#9;">Tab</option>
+            <option value=";">Dấu chấm phẩy (;)</option>
+            <option value=",">Dấu phẩy (,)</option>
+          </select>
+        </div>
+      </div>
+      <label class="fc-sr-only" for="students">Danh sách học sinh</label>
+      <textarea id="students" class="fc-input list-input" rows="10" wrap="off" autofocus required aria-describedby="hint row-hint input-error" placeholder="Nguyễn Văn An&#9;6A1&#10;Trần Thị Bình;7A2&#10;Lê Văn C,8A3" spellcheck="false"></textarea>
+      <p id="row-hint" class="list-row-hint" role="status"></p>
+      <p id="input-error" class="desk-error" role="alert"></p>
+      <div class="list-actions">
+        <button id="generate" type="submit" class="fc-button fc-button-primary">Tạo file PSD</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js?v=4fafe40d6d47"></script>
+</body>
 </html>
