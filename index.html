@@ -24,6 +24,19 @@
 <textarea id="students" rows="10" wrap="off" autofocus required aria-describedby="hint row-hint input-error" placeholder="Nguyễn Văn An&#9;6A1&#10;Trần Thị Bình;7A2&#10;Lê Văn C,8A3" spellcheck="false"></textarea>
 <p id="row-hint" role="status"></p>
 <p id="input-error" role="alert"></p>
+<details id="layout-settings">
+  <summary>Cài đặt</summary>
+  <div class="layout-fields">
+    <label for="page-width">Chiều rộng PSD (px)
+      <input id="page-width" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
+    </label>
+    <label for="page-columns">Số phù hiệu mỗi hàng
+      <input id="page-columns" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
+    </label>
+  </div>
+  <small id="layout-hint">Đổi chiều rộng để tính số phù hiệu vừa hàng. Đổi số phù hiệu để tính chiều rộng vừa đủ.</small>
+  <p id="layout-error" role="alert"></p>
+</details>
 <div class="actions"><button id="generate" type="submit">Tạo file PSD</button></div>
 </form>
 </dialog>
