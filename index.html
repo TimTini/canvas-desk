@@ -13,9 +13,8 @@
 <div class="dialog-heading"><h2 id="input-title">Danh sách tên và lớp</h2><button id="close-dialog" type="button" class="secondary" aria-label="Đóng">Đóng</button></div>
 <form id="form">
 <label for="students">Danh sách tên và lớp</label>
-<p id="hint">Dán hai cột Tên và Lớp từ Excel, hoặc dùng nút Chèn tab giữa tên và lớp khi nhập tay. Mỗi học sinh một dòng.</p>
-<textarea id="students" rows="10" wrap="off" autofocus required aria-describedby="hint row-hint input-error" placeholder="Nguyễn Văn An&#9;6A1&#10;Trần Thị Bình&#9;7A2" spellcheck="false"></textarea>
-<button id="insert-tab" type="button" class="secondary">Chèn tab</button>
+<p id="hint">Dán hoặc nhập hai cột Tên và Lớp bằng tab, dấu chấm phẩy (;) hoặc dấu phẩy (,). Mỗi học sinh một dòng.</p>
+<textarea id="students" rows="10" wrap="off" autofocus required aria-describedby="hint row-hint input-error" placeholder="Nguyễn Văn An&#9;6A1&#10;Trần Thị Bình;7A2&#10;Lê Văn C,8A3" spellcheck="false"></textarea>
 <p id="row-hint" role="status"></p>
 <p id="input-error" role="alert"></p>
 <div class="actions"><button id="generate" type="submit">Tạo file PSD</button></div>
