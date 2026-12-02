@@ -8,6 +8,19 @@
 <header><span class="brand">NTT</span><div><h1>Tạo phù hiệu học sinh</h1><p>Nhập tên và lớp. Tải một file Photoshop cho cả danh sách.</p></div></header>
 <button id="edit" type="button">Nhập danh sách tên và lớp</button>
 <button id="open-document" type="button" class="secondary">Mở PSD</button>
+<details id="layout-settings">
+  <summary>Cài đặt</summary>
+  <div class="layout-fields">
+    <label for="page-width">Chiều rộng PSD (px)
+      <input id="page-width" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
+    </label>
+    <label for="page-columns">Số phù hiệu mỗi hàng
+      <input id="page-columns" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
+    </label>
+  </div>
+  <small id="layout-hint">Đổi chiều rộng để tính số phù hiệu vừa hàng. Đổi số phù hiệu để tính chiều rộng vừa đủ.</small>
+  <p id="layout-error" role="alert"></p>
+</details>
 <input id="document-file" type="file" accept=".psd,.psb" hidden>
 <dialog id="input-dialog" aria-labelledby="input-title">
 <div class="dialog-heading"><h2 id="input-title">Danh sách tên và lớp</h2><button id="close-dialog" type="button" class="secondary" aria-label="Đóng">Đóng</button></div>
@@ -24,19 +37,6 @@
 <textarea id="students" rows="10" wrap="off" autofocus required aria-describedby="hint row-hint input-error" placeholder="Nguyễn Văn An&#9;6A1&#10;Trần Thị Bình;7A2&#10;Lê Văn C,8A3" spellcheck="false"></textarea>
 <p id="row-hint" role="status"></p>
 <p id="input-error" role="alert"></p>
-<details id="layout-settings">
-  <summary>Cài đặt</summary>
-  <div class="layout-fields">
-    <label for="page-width">Chiều rộng PSD (px)
-      <input id="page-width" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
-    </label>
-    <label for="page-columns">Số phù hiệu mỗi hàng
-      <input id="page-columns" type="text" inputmode="numeric" aria-describedby="layout-hint layout-error">
-    </label>
-  </div>
-  <small id="layout-hint">Đổi chiều rộng để tính số phù hiệu vừa hàng. Đổi số phù hiệu để tính chiều rộng vừa đủ.</small>
-  <p id="layout-error" role="alert"></p>
-</details>
 <div class="actions"><button id="generate" type="submit">Tạo file PSD</button></div>
 </form>
 </dialog>
@@ -46,6 +46,7 @@
 <progress id="progress" hidden></progress>
 <a id="download" class="download" hidden>Tải file phù hiệu NTT</a>
 <section id="preview" hidden><h2 id="preview-title">Mẫu PSD NTT</h2><div class="viewer-tools"><button id="fit" type="button" class="secondary">Vừa chiều rộng</button><button id="fit-content" type="button" class="secondary" hidden>Vừa ngang phù hiệu</button><button id="zoom-out" type="button" class="secondary" aria-label="Thu nhỏ">−</button><button id="zoom-in" type="button" class="secondary" aria-label="Phóng to">+</button><button id="actual-size" type="button" class="secondary">100%</button><span id="document-size"></span></div><div id="image" tabindex="0" aria-label="Khung xem PSD, kéo để di chuyển và cuộn chuột để phóng to thu nhỏ"></div></section>
+<p class="viewer-hint">Nền caro đánh dấu phần trong suốt trong PSD. Nền xám trơn nằm ngoài khổ ảnh.</p>
 <p class="viewer-hint">Kéo chuột trái hoặc chuột giữa để di chuyển · Cuộn để zoom tại con trỏ · Space + kéo như công cụ bàn tay</p>
 <footer>819 × 313 px · 300 DPI · Chữ chỉnh sửa được trong Photoshop</footer>
 </main>
